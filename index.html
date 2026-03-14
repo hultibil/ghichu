@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ghi chú online</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+textarea{
+    width:300px;
+    height:100px;
+    padding:10px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.note{
+    background:white;
+    padding:10px;
+    margin:10px auto;
+    width:300px;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📒 Ghi chú của tôi</h1>
+
+<textarea id="noteInput" placeholder="Nhập ghi chú..."></textarea><br>
+
+<button onclick="addNote()">Thêm ghi chú</button>
+
+<div id="notes"></div>
+
+<script>
+
+function loadNotes(){
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+    let notesDiv = document.getElementById("notes");
+    notesDiv.innerHTML="";
+
+    notes.forEach((note,index)=>{
+        notesDiv.innerHTML += `
+        <div class="note">
+        ${note}
+        <br>
+        <button onclick="deleteNote(${index})">Xóa</button>
+        </div>`;
+    });
+}
+
+function addNote(){
+    let input = document.getElementById("noteInput");
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+    if(input.value.trim()!=""){
+        notes.push(input.value);
+        localStorage.setItem("notes",JSON.stringify(notes));
+        input.value="";
+        loadNotes();
+    }
+}
+
+function deleteNote(index){
+    let notes = JSON.parse(localStorage.getItem("notes"));
+    notes.splice(index,1);
+    localStorage.setItem("notes",JSON.stringify(notes));
+    loadNotes();
+}
+
+loadNotes();
+
+</script>
+
+</body>
+</html>
